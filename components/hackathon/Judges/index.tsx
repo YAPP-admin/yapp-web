@@ -31,7 +31,7 @@ const JUDGES: Judge[] = [
   {
     name: '조현영 (ZeroCho)',
     photo: `${IMAGE_PATH}/judge_zerocho.webp`,
-    careers: [{ label: '현 ', text: '카카오모빌리티 개발파트장' }],
+    careers: [{ label: '전', text: '카카오모빌리티 개발파트장' }],
     extra: "개발 유튜브 '제로초TV' 운영",
   },
   {
