@@ -1,4 +1,7 @@
-import { hackathonWelcomeAt } from 'constants/hackathon';
+import {
+  HACKATHON_WELCOME_DATE_TEXT,
+  hackathonWelcomeAt,
+} from 'constants/hackathon';
 import { createContext, useContext, useEffect, useState } from 'react';
 import styled, { css, DefaultTheme, keyframes } from 'styled-components';
 import theme, { PaletteKeyTypes } from 'styles/theme';
@@ -54,6 +57,10 @@ export const font = (
 export const softShadow = css`
   box-shadow: 0 1px 2px ${color('navy', 0.08)}, 0 2px 8px ${color('navy', 0.05)};
 `;
+
+/** '12월 19일 08:00에 열려요'. 아직 열리지 않은 기능의 안내 문구 */
+export const opensAtText = (hhmm: string) =>
+  `${HACKATHON_WELCOME_DATE_TEXT.replace(/ \(.\)$/, '')} ${hhmm}에 열려요`;
 
 /* ───────── 탭 ───────── */
 
@@ -119,6 +126,8 @@ interface WelcomeState {
   showTab: (id: TabId) => void;
   /** 제출 탭을 열고 심사 방식·기준으로 스크롤 */
   showGuide: () => void;
+  /** 화면 아래에 잠깐 떴다 사라지는 안내 */
+  showToast: (message: string) => void;
 }
 
 export const WelcomeContext = createContext<WelcomeState | null>(null);

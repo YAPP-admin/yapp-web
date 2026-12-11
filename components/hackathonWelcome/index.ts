@@ -9,3 +9,4 @@ export { default as Events } from './Events';
 export { default as InstaCard } from './InstaCard';
 export { default as Closing } from './Closing';
 export { default as PreviewSlider } from './PreviewSlider';
+export { default as Toast } from './Toast';

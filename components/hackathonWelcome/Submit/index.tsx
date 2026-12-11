@@ -1,5 +1,6 @@
 import {
   HACKATHON_SUBMIT_DEADLINE,
+  HACKATHON_SUBMIT_OPEN_AT,
   HACKATHON_SUBMIT_FORM_LINK,
   HACKATHON_WELCOME_DATE_TEXT,
   hackathonWelcomeAt as at,
@@ -12,6 +13,7 @@ import {
   color,
   font,
   IMAGE_PATH,
+  opensAtText,
   readStorage,
   Section,
   SectionHead,
@@ -46,7 +48,7 @@ const remainText = (left: number) => {
 /** 결과물 제출. 마감까지 남은 시간을 1초마다 다시 센다 */
 function Submit({ hidden }: { hidden: boolean }) {
   const now = useNow(1000);
-  const { showGuide } = useWelcome();
+  const { showGuide, showToast } = useWelcome();
   const [checked, setChecked] = useState<boolean[]>(() =>
     CHECKLIST.map(() => false),
   );
@@ -71,6 +73,17 @@ function Submit({ hidden }: { hidden: boolean }) {
 
   const left = now === null ? null : at(HACKATHON_SUBMIT_DEADLINE) - now;
   const open = left === null || left > 0;
+  /* 해커톤 시작 전에는 버튼은 그대로 두고, 누르면 열리는 시각을 알려 준다 */
+  const notYet = now !== null && now < at(HACKATHON_SUBMIT_OPEN_AT);
+
+  const onSubmitClick = (e: MouseEvent) => {
+    if (notYet) {
+      e.preventDefault();
+      showToast(opensAtText(HACKATHON_SUBMIT_OPEN_AT));
+      return;
+    }
+    track('form_click');
+  };
 
   return (
     <Section
@@ -106,7 +119,7 @@ function Submit({ hidden }: { hidden: boolean }) {
           href={HACKATHON_SUBMIT_FORM_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => track('form_click')}
+          onClick={onSubmitClick}
         >
           <UploadIcon size={18} />
           결과물 제출하기

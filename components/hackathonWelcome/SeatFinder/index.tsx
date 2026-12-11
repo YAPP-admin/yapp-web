@@ -1,6 +1,5 @@
 import {
   HACKATHON_SEAT_OPEN_AT,
-  HACKATHON_WELCOME_DATE_TEXT,
   hackathonWelcomeAt as at,
 } from 'constants/hackathon';
 import {
@@ -16,6 +15,7 @@ import {
   color,
   font,
   IMAGE_PATH,
+  opensAtText,
   Section,
   SectionHead,
   SectionTitle,
@@ -143,10 +143,7 @@ function SeatFinder({ hidden }: SeatFinderProps) {
       </SectionHead>
 
       {now !== null && locked && (
-        <Locked>
-          내 자리 찾기는 {HACKATHON_WELCOME_DATE_TEXT.replace(/ \(.\)$/, '')}{' '}
-          {HACKATHON_SEAT_OPEN_AT}에 열려요
-        </Locked>
+        <Locked>내 자리 찾기는 {opensAtText(HACKATHON_SEAT_OPEN_AT)}</Locked>
       )}
 
       {now !== null && !locked && (
@@ -258,7 +255,8 @@ function SeatFinder({ hidden }: SeatFinderProps) {
         </>
       )}
 
-      {HACKATHON_IS_TEST_ROSTER && (
+      {/* 잠겨 있을 때는 명단이 보이지 않으므로 안내도 숨긴다 */}
+      {HACKATHON_IS_TEST_ROSTER && now !== null && !locked && (
         <TestNotice>지금 보이는 명단은 테스트 데이터예요.</TestNotice>
       )}
     </Section>

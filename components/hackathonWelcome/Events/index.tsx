@@ -1,6 +1,8 @@
 import {
   HACKATHON_INSTAGRAM_LINK,
   HACKATHON_PHOTO_UPLOAD_LINK,
+  HACKATHON_PHOTO_UPLOAD_OPEN_AT,
+  hackathonWelcomeAt as at,
 } from 'constants/hackathon';
 import Image from 'next/image';
 import { MouseEvent, ReactNode } from 'react';
@@ -21,8 +23,10 @@ import {
   color,
   font,
   IMAGE_PATH,
+  opensAtText,
   OutlineLink,
   Section,
+  useNow,
   useWelcome,
   Warning,
 } from '../shared';
@@ -40,12 +44,22 @@ const EVENT_SUMMARY = [
 ];
 
 function Events({ hidden }: { hidden: boolean }) {
-  const { eventsDone } = useWelcome();
+  const now = useNow(15_000);
+  const { eventsDone, showToast } = useWelcome();
   const doneCount = eventsDone.filter(Boolean).length;
 
+  /* 포토 트리 시작 전이거나 링크가 아직 없으면 토스트로 알려 준다 */
   const onUpload = (e: MouseEvent) => {
     track('upload_click');
-    if (!HACKATHON_PHOTO_UPLOAD_LINK) e.preventDefault();
+    if (now !== null && now < at(HACKATHON_PHOTO_UPLOAD_OPEN_AT)) {
+      e.preventDefault();
+      showToast(opensAtText(HACKATHON_PHOTO_UPLOAD_OPEN_AT));
+      return;
+    }
+    if (!HACKATHON_PHOTO_UPLOAD_LINK) {
+      e.preventDefault();
+      showToast('사진 업로드 링크를 준비하고 있어요');
+    }
   };
 
   return (
@@ -132,7 +146,6 @@ function Events({ hidden }: { hidden: boolean }) {
           href={HACKATHON_PHOTO_UPLOAD_LINK || '#'}
           target={HACKATHON_PHOTO_UPLOAD_LINK ? '_blank' : undefined}
           rel={HACKATHON_PHOTO_UPLOAD_LINK ? 'noopener noreferrer' : undefined}
-          aria-disabled={!HACKATHON_PHOTO_UPLOAD_LINK || undefined}
           onClick={onUpload}
         >
           <UploadIcon size={18} />

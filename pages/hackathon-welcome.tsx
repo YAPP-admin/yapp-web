@@ -10,6 +10,7 @@ import {
   Submit,
   Tabs,
   Timeline,
+  Toast,
 } from 'components/hackathonWelcome';
 import { PREVIEW_DEFAULT } from 'components/hackathonWelcome/PreviewSlider';
 import {
@@ -62,6 +63,9 @@ const PANELS_BY_TAB: Record<TabId, PanelId[]> = {
 const SECRET_TAP_COUNT = 5;
 const SECRET_TAP_WINDOW = 2000;
 
+/** 토스트가 떠 있는 시간 */
+const TOAST_DURATION = 2200;
+
 const EVENT_TRACK_NAME = ['phototree', 'santa', 'certshot'];
 
 const prefersReducedMotion = () =>
@@ -73,6 +77,11 @@ function HackathonWelcomePage() {
   const [seat, setSeat] = useState<SavedSeat | null>(null);
   const [preview, setPreview] = useState<number | null>(null);
   const secretTapsRef = useRef<number[]>([]);
+  const [toast, setToast] = useState<{
+    id: number;
+    message: string;
+  } | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout>>();
   const [eventsDone, setEventsDone] = useState<boolean[]>(() =>
     Array(EVENT_COUNT).fill(false),
   );
@@ -160,6 +169,19 @@ function HackathonWelcomePage() {
     setPreview((prev) => prev ?? PREVIEW_DEFAULT);
   }, []);
 
+  const showToast = useCallback((message: string) => {
+    setToast((prev) => ({ id: (prev?.id ?? 0) + 1, message }));
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(null), TOAST_DURATION);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    },
+    [],
+  );
+
   const saveSeat = useCallback((value: SavedSeat) => {
     setSeat(value);
     writeStorage(STORAGE_KEY.seat, value);
@@ -187,6 +209,7 @@ function HackathonWelcomePage() {
       toggleEvent,
       showTab,
       showGuide,
+      showToast,
     }),
     [
       preview,
@@ -197,6 +220,7 @@ function HackathonWelcomePage() {
       toggleEvent,
       showTab,
       showGuide,
+      showToast,
     ],
   );
 
@@ -223,6 +247,7 @@ function HackathonWelcomePage() {
           <Closing />
         </Inner>
       </Page>
+      <Toast toast={toast} raised={preview !== null} />
       {preview !== null && (
         <PreviewSlider
           minutes={preview}

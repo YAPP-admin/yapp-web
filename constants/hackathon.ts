@@ -37,11 +37,17 @@ export const hackathonWelcomeAt = (hhmm: string) =>
 export const HACKATHON_SUBMIT_FORM_LINK =
   'https://docs.google.com/forms/d/e/1FAIpQLSe5W87Lq6_EzurzIdhkvQ1jK_eHmMEayHHHjj0fsYfI7eTsSQ/viewform?usp=dialog';
 
+/** 결과물 제출 버튼이 열리는 시각(해커톤 시작). 전에 누르면 토스트로 안내한다 */
+export const HACKATHON_SUBMIT_OPEN_AT = '10:00';
+
 /** 결과물 제출 마감 */
 export const HACKATHON_SUBMIT_DEADLINE = '17:00';
 
 /** 포토 트리 사진 업로드 페이지. 비워 두면 '인화할 사진 올리기' 버튼이 비활성으로 보인다. */
 export const HACKATHON_PHOTO_UPLOAD_LINK = '';
+
+/** '인화할 사진 올리기' 버튼이 열리는 시각(포토 트리 시작). 전에 누르면 토스트로 안내한다 */
+export const HACKATHON_PHOTO_UPLOAD_OPEN_AT = '11:30';
 
 /** YAPP 공식 인스타그램 */
 export const HACKATHON_INSTAGRAM_LINK = 'https://www.instagram.com/about.yapp/';
