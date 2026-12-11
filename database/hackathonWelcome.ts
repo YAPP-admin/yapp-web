@@ -131,7 +131,7 @@ export const HACKATHON_WIFI = [
 
 export interface TeamMember {
   name: string;
-  /** 명찰 번호 */
+  /** 참가자 번호. 같은 이름의 사람을 구분하는 데만 쓴다(럭키드로우 번호표와는 별개) */
   badge: number;
   /** 전화번호 뒷자리. 동명이인을 고를 때만 보인다 */
   phone: string;

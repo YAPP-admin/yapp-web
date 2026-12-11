@@ -56,7 +56,7 @@ function SeatFinder({ hidden }: SeatFinderProps) {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [team, setTeam] = useState<number | null>(null);
-  /** 배치도에서 강조할 나(이름 + 명찰 번호). 다른 조를 누르면 지운다 */
+  /** 배치도에서 강조할 나(이름 + 참가자 번호). 다른 조를 누르면 지운다 */
   const [me, setMe] = useState<Hit | null>(null);
   const restoredRef = useRef(false);
 

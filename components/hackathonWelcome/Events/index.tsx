@@ -261,12 +261,12 @@ function Events({ hidden }: { hidden: boolean }) {
           title="명찰만 있으면 자동 참여!"
         />
         <Description>
-          명찰에 적힌 번호로 추첨해요. 따로 신청하지 않아도 돼요.
+          명찰 속 번호표로 추첨해요. 따로 신청하지 않아도 돼요.
         </Description>
         <Info>
           <Facts>
             <Fact icon={<HandIcon />} label="참여 방법">
-              명찰 번호로 자동 참여
+              명찰 속 번호표로 자동 참여
             </Fact>
             <Fact icon={<TrophyIcon />} label="당첨">
               추첨 10명
@@ -275,7 +275,7 @@ function Events({ hidden }: { hidden: boolean }) {
         </Info>
         <Warning>
           <AlertIcon size={18} />
-          명찰을 잃어버리면 추첨에 참여할 수 없어요. 꼭 챙겨 주세요!
+          번호표를 잃어버리면 추첨에 참여할 수 없어요. 꼭 챙겨 주세요!
         </Warning>
       </Event>
     </Section>

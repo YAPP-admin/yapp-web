@@ -35,8 +35,8 @@ function CheckIn({ hidden }: { hidden: boolean }) {
             <TicketIcon size={20} />
           </span>
           <span>
-            명찰 번호가 <b>럭키드로우 추첨권</b>이에요. 잃어버리지 않게 챙겨
-            주세요!
+            명찰 속 번호표가 <b>럭키드로우 추첨권</b>이에요. 잃어버리지 않게
+            챙겨 주세요!
           </span>
         </Note>
       </StepsBox>
