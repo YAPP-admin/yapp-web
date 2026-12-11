@@ -4,6 +4,7 @@ enum Path {
   Recruit = '/recruit',
   Story = '/story',
   Hackathon = '/hackathon',
+  HackathonWelcome = '/hackathon-welcome',
 }
 
 export default Path;

@@ -27,7 +27,10 @@ function LayoutWrapper({ children }: LayoutWrapperProps) {
     });
   };
 
-  const isHackathonPage = asPath.split(/[?#]/)[0] === Path.Hackathon;
+  const currentPath = asPath.split(/[?#]/)[0];
+  /* 해커톤 랜딩과 당일 참가자 안내는 사이트 공통 헤더·푸터 없이 그린다 */
+  const isHackathonPage =
+    currentPath === Path.Hackathon || currentPath === Path.HackathonWelcome;
 
   const prevPathRef = useRef(asPath);
   /* 페이지별로 떠날 때의 스크롤 위치. 뒤로·앞으로 가기로 돌아오면 그 자리로 되돌린다 */
@@ -116,7 +119,7 @@ function LayoutWrapper({ children }: LayoutWrapperProps) {
   return (
     <div ref={outerRef}>
       {/* {asPath === PATH.Home && <IntroSection />} */}
-      {/* 해커톤 랜딩은 전용 헤더·푸터를 쓴다(components/hackathon) */}
+      {/* 해커톤 랜딩은 전용 헤더·푸터를 쓴다(components/hackathon). 당일 안내는 헤더·푸터가 없다 */}
       {!isHackathonPage && <Header />}
       <div ref={contentRef}>{children}</div>
       {!isHackathonPage && <Footer />}

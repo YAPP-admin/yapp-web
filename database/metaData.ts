@@ -54,6 +54,15 @@ export const PAGE_SEO: Record<string, PageSEO> = {
     image: '/assets/images/hackathon/og.jpg',
     path: '/hackathon',
   },
+  // 해커톤 당일 참가자 안내. 참가자에게만 공유하므로 검색엔진에서 뺀다(sitemap에도 넣지 않는다)
+  '/hackathon-welcome': {
+    title: 'YAPP × goorm 2026 얍커톤 참가자 안내',
+    description:
+      '얍커톤 당일 자리 찾기, 타임라인, 결과물 제출, 현장 이벤트를 한 곳에서 확인하세요.',
+    image: '/assets/images/hackathon/og.jpg',
+    path: '/hackathon-welcome',
+    noindex: true,
+  },
   '/404': { title: '페이지를 찾을 수 없습니다', noindex: true },
 };
 

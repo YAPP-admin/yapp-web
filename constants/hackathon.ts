@@ -20,3 +20,40 @@ export const HACKATHON_SECTION_ID = {
   award: 'award', // 06_시상안내 — 헤더 "시상 안내"
   faq: 'faq', // 09_FAQ — 헤더 "FAQ"
 } as const;
+
+/*
+ * 해커톤 당일 참가자 안내(/hackathon-welcome).
+ * 시각은 모두 행사 당일 한국 시간이다. 일정·명단·와이파이는 database/hackathonWelcome.ts에 있다.
+ */
+
+/** 행사 날짜(YYYY-MM-DD) */
+export const HACKATHON_WELCOME_DATE = '2026-12-19';
+
+/** 행사 당일 HH:MM(한국 시간)의 타임스탬프 */
+export const hackathonWelcomeAt = (hhmm: string) =>
+  Date.parse(`${HACKATHON_WELCOME_DATE}T${hhmm}:00+09:00`);
+
+/** 결과물 제출 구글폼 */
+export const HACKATHON_SUBMIT_FORM_LINK =
+  'https://docs.google.com/forms/d/e/1FAIpQLSe5W87Lq6_EzurzIdhkvQ1jK_eHmMEayHHHjj0fsYfI7eTsSQ/viewform?usp=dialog';
+
+/** 결과물 제출 마감 */
+export const HACKATHON_SUBMIT_DEADLINE = '17:00';
+
+/** 포토 트리 사진 업로드 페이지. 비워 두면 '인화할 사진 올리기' 버튼이 비활성으로 보인다. */
+export const HACKATHON_PHOTO_UPLOAD_LINK = '';
+
+/** YAPP 공식 인스타그램 */
+export const HACKATHON_INSTAGRAM_LINK = 'https://www.instagram.com/about.yapp/';
+
+/** '내 자리 찾기'를 여는 시각. 이 전에는 검색 대신 안내 문구만 보인다. */
+export const HACKATHON_SEAT_OPEN_AT = '08:00';
+
+/**
+ * Microsoft Clarity 프로젝트 ID. 비워 두면 측정 코드를 불러오지 않는다.
+ * 이벤트 목록은 components/hackathonWelcome/track.ts에 있다.
+ */
+export const HACKATHON_CLARITY_ID = '';
+
+/** 화면에 보이는 행사 날짜 */
+export const HACKATHON_WELCOME_DATE_TEXT = '12월 19일 (토)';
