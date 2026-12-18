@@ -44,7 +44,8 @@ export const HACKATHON_SUBMIT_OPEN_AT = '10:00';
 export const HACKATHON_SUBMIT_DEADLINE = '17:00';
 
 /** 포토 트리 사진 업로드 페이지. 비워 두면 '인화할 사진 올리기' 버튼이 비활성으로 보인다. */
-export const HACKATHON_PHOTO_UPLOAD_LINK = '';
+export const HACKATHON_PHOTO_UPLOAD_LINK =
+  'https://christmas-photo-post.vercel.app/';
 
 /** '인화할 사진 올리기' 버튼이 열리는 시각(포토 트리 시작). 전에 누르면 토스트로 안내한다 */
 export const HACKATHON_PHOTO_UPLOAD_OPEN_AT = '11:30';
@@ -59,7 +60,7 @@ export const HACKATHON_SEAT_OPEN_AT = '08:00';
  * Microsoft Clarity 프로젝트 ID. 비워 두면 측정 코드를 불러오지 않는다.
  * 이벤트 목록은 components/hackathonWelcome/track.ts에 있다.
  */
-export const HACKATHON_CLARITY_ID = '';
+export const HACKATHON_CLARITY_ID = 'zus3sfnexu';
 
 /** 화면에 보이는 행사 날짜 */
 export const HACKATHON_WELCOME_DATE_TEXT = '12월 19일 (토)';
