@@ -6,7 +6,6 @@ import {
   HACKATHON_IS_TEST_ROSTER,
   HACKATHON_SEAT_ROWS,
   HACKATHON_TEAMS,
-  TeamMember,
 } from 'database/hackathonWelcome';
 import Image from 'next/image';
 import { FormEvent, useEffect, useRef, useState } from 'react';
@@ -27,21 +26,22 @@ import { track } from '../track';
 
 /*
  * 내 자리 찾기. '찾기'를 눌렀을 때 이름이 정확히 같은 사람만 찾는다(일부만 입력하면 찾지 않는다).
- * 동명이인이면 전화번호 뒷자리로 고르게 한다. 찾은 결과는 이 기기에 저장해 다음에 열 때 다시 보여 준다.
+ * 동명이인이면 조 번호로 고르게 한다. 찾은 결과는 이 기기에 저장해 다음에 열 때 다시 보여 준다.
  * HACKATHON_SEAT_OPEN_AT(당일 08:00) 전에는 검색 대신 안내 문구만 보인다.
  */
 
-interface Hit extends TeamMember {
+interface Hit {
+  name: string;
   team: number;
 }
 
 type Result =
-  | { type: 'found'; hit: Hit; picked?: boolean }
+  | { type: 'found'; hit: Hit }
   | { type: 'sameName'; hits: Hit[] }
   | { type: 'notFound' };
 
 const ALL_MEMBERS: Hit[] = Object.entries(HACKATHON_TEAMS).flatMap(
-  ([team, members]) => members.map((m) => ({ ...m, team: Number(team) })),
+  ([team, names]) => names.map((name) => ({ name, team: Number(team) })),
 );
 
 const MAX_SAME_NAME = 8;
@@ -56,21 +56,21 @@ function SeatFinder({ hidden }: SeatFinderProps) {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<Result | null>(null);
   const [team, setTeam] = useState<number | null>(null);
-  /** 배치도에서 강조할 나(이름 + 참가자 번호). 다른 조를 누르면 지운다 */
+  /** 배치도에서 강조할 나(이름 + 조). 다른 조를 누르면 지운다 */
   const [me, setMe] = useState<Hit | null>(null);
   const restoredRef = useRef(false);
 
   const locked = now !== null && now < at(HACKATHON_SEAT_OPEN_AT);
 
-  const choose = (hit: Hit, picked: boolean, restoring: boolean) => {
+  const choose = (hit: Hit, restoring: boolean) => {
     if (!restoring) track('seat_found', { seat_found: 'yes' });
     setMe(hit);
     setTeam(hit.team);
-    setResult({ type: 'found', hit, picked });
-    saveSeat({ q: hit.name, ph: hit.phone, t: hit.team });
+    setResult({ type: 'found', hit });
+    saveSeat({ q: hit.name, t: hit.team });
   };
 
-  const search = (raw: string, restoring = false, phone?: string) => {
+  const search = (raw: string, restoring = false, savedTeam?: number) => {
     const q = raw.replace(/\s+/g, '');
     if (!q) {
       setResult(null);
@@ -89,12 +89,13 @@ function SeatFinder({ hidden }: SeatFinderProps) {
       return;
     }
     if (hits.length === 1) {
-      choose(hits[0], false, restoring);
+      choose(hits[0], restoring);
       return;
     }
-    const restoredPick = phone && hits.find((h) => h.phone === phone);
+    const restoredPick =
+      savedTeam !== undefined && hits.find((h) => h.team === savedTeam);
     if (restoredPick) {
-      choose(restoredPick, true, restoring);
+      choose(restoredPick, restoring);
       return;
     }
     if (!restoring) track('seat_samename');
@@ -110,7 +111,7 @@ function SeatFinder({ hidden }: SeatFinderProps) {
     if (!saved?.q) return;
     track('seat_restored');
     setQuery(saved.q);
-    search(saved.q, true, saved.ph);
+    search(saved.q, true, saved.t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [now, locked, saved]);
 
@@ -171,27 +172,23 @@ function SeatFinder({ hidden }: SeatFinderProps) {
             )}
             {result?.type === 'found' && (
               <Found>
-                {result.hit.name} 님
-                {result.picked && `(전화번호 뒷자리 ${result.hit.phone})`}은{' '}
-                {result.hit.team}조예요. 배치도에 파란색으로 표시했어요.
+                {result.hit.name} 님은 {result.hit.team}조예요. 배치도에
+                파란색으로 표시했어요.
               </Found>
             )}
             {result?.type === 'sameName' && (
               <SameName>
                 <p>
-                  같은 이름이 {result.hits.length}명 있어요. 전화번호 뒷자리로
-                  골라 주세요.
+                  같은 이름이 {result.hits.length}명 있어요. 내 조를 골라
+                  주세요.
                 </p>
                 {result.hits.map((hit) => (
                   <PickButton
-                    key={hit.badge}
+                    key={hit.team}
                     type="button"
-                    onClick={() => choose(hit, true, false)}
+                    onClick={() => choose(hit, false)}
                   >
-                    <span>
-                      <b>{hit.name}</b>
-                      <span>전화번호 뒷자리 {hit.phone}</span>
-                    </span>
+                    <span>{hit.name}</span>
                     <b>{hit.team}조</b>
                   </PickButton>
                 ))}
@@ -233,16 +230,16 @@ function SeatFinder({ hidden }: SeatFinderProps) {
                         <span>팀원 {HACKATHON_TEAMS[team].length}명</span>
                       </TeamHead>
                       <Members>
-                        {HACKATHON_TEAMS[team].map((m) => (
+                        {HACKATHON_TEAMS[team].map((name) => (
                           <Member
-                            key={m.badge}
+                            key={name}
                             $me={
                               me !== null &&
-                              me.name === m.name &&
-                              me.badge === m.badge
+                              me.name === name &&
+                              me.team === team
                             }
                           >
-                            {m.name}
+                            {name}
                           </Member>
                         ))}
                       </Members>
@@ -377,14 +374,8 @@ const PickButton = styled.button`
   text-align: left;
   cursor: pointer;
 
-  b {
+  > span {
     font-weight: 600;
-  }
-
-  > span > span {
-    margin-left: 6px;
-    ${font(14, 400, -0.005)};
-    color: ${color('sub')};
   }
 
   > b {

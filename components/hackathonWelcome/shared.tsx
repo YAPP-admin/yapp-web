@@ -105,10 +105,9 @@ export const writeStorage = (key: string, value: unknown) => {
 
 /* ───────── 페이지 상태 ───────── */
 
-/** 마지막으로 찾은 내 자리. q: 이름, ph: 전화번호 뒷자리, t: 조 */
+/** 마지막으로 찾은 내 자리. q: 이름, t: 조 */
 export interface SavedSeat {
   q: string;
-  ph: string;
   t: number;
 }
 
