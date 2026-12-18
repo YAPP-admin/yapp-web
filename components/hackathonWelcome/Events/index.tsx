@@ -138,7 +138,7 @@ function Events({ hidden }: { hidden: boolean }) {
               사진 업로드 후 인화본을 트리에 걸기
             </InfoRow>
             <InfoRow icon={<ClockIcon />} label="참여 시간">
-              11:30 ~ 17:30
+              11:30 ~ 18:00
             </InfoRow>
           </Rows>
         </Info>
@@ -188,7 +188,7 @@ function Events({ hidden }: { hidden: boolean }) {
           </Rows>
           <Facts>
             <Fact icon={<ClockIcon />} label="참여 시간">
-              11:30~18:30
+              11:30~18:00
             </Fact>
             <Fact icon={<TrophyIcon />} label="당첨">
               남녀 각 1명
@@ -225,7 +225,7 @@ function Events({ hidden }: { hidden: boolean }) {
           </Rows>
           <Facts>
             <Fact icon={<ClockIcon />} label="참여 시간">
-              10:00~18:30
+              10:00~18:00
             </Fact>
             <Fact icon={<TrophyIcon />} label="당첨">
               10명 추첨

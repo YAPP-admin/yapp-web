@@ -53,7 +53,7 @@ export const HACKATHON_TIMELINE: TimelinePart[] = [
         subs: [
           {
             start: '11:30',
-            end: '18:30',
+            end: '18:00',
             title: '현장 이벤트 진행',
             kind: 'event',
             nextTitle: '현장 이벤트 오픈',
@@ -87,14 +87,14 @@ export const HACKATHON_TIMELINE: TimelinePart[] = [
         title: '저녁 식사 및 네트워킹',
         subs: [
           {
-            start: '18:30',
-            end: '19:00',
-            title: '1차 이벤트 추첨 · 본선 진출팀 발표',
+            start: '18:00',
+            title: '현장 이벤트 참여 마감',
+            kind: 'eventDeadline',
           },
           {
             start: '18:30',
-            title: '현장 이벤트 참여 마감',
-            kind: 'eventDeadline',
+            end: '19:00',
+            title: '1차 이벤트 추첨 · 본선 진출팀 발표',
           },
         ],
       },
@@ -117,7 +117,7 @@ export const HACKATHON_DAY_END = '21:00';
 
 /** 현장 이벤트 진행 시간(상단 '지금' 카드에 이벤트 안내가 보이는 시간) */
 export const HACKATHON_EVENT_OPEN = '11:30';
-export const HACKATHON_EVENT_CLOSE = '18:30';
+export const HACKATHON_EVENT_CLOSE = '18:00';
 
 /* ───────── 와이파이 ───────── */
 
