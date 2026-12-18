@@ -46,6 +46,15 @@ const ALL_MEMBERS: Hit[] = Object.entries(HACKATHON_TEAMS).flatMap(
 
 const MAX_SAME_NAME = 8;
 
+const LEFT_COLS = Math.max(...HACKATHON_SEAT_ROWS.map(([left]) => left.length));
+const RIGHT_COLS = Math.max(
+  ...HACKATHON_SEAT_ROWS.map(([, right]) => right.length),
+);
+const leftColumn = (group: number[], i: number) =>
+  1 + (LEFT_COLS - group.length) + i * 2;
+const rightColumn = (group: number[], i: number) =>
+  LEFT_COLS * 2 + 2 + (RIGHT_COLS - group.length) + i * 2;
+
 interface SeatFinderProps {
   hidden: boolean;
 }
@@ -200,25 +209,30 @@ function SeatFinder({ hidden }: SeatFinderProps) {
             <MapBox data-clarity-mask="true">
               <Screen aria-hidden="true">SCREEN</Screen>
               <SeatMap>
-                {HACKATHON_SEAT_ROWS.map((row) => (
-                  <SeatRow key={row.join('-')}>
-                    {row.map((t) => (
-                      <TableButton
-                        key={t}
-                        type="button"
-                        aria-pressed={team === t}
-                        aria-label={`${t}조`}
-                        onClick={() => {
-                          setMe(null);
-                          setTeam(t);
-                        }}
-                      >
-                        {t}
-                        <small>조</small>
-                      </TableButton>
-                    ))}
-                  </SeatRow>
-                ))}
+                {HACKATHON_SEAT_ROWS.map(([left, right], rowIndex) =>
+                  [
+                    ...left.map((t, i) => ({ t, col: leftColumn(left, i) })),
+                    ...right.map((t, i) => ({ t, col: rightColumn(right, i) })),
+                  ].map(({ t, col }) => (
+                    <TableButton
+                      key={t}
+                      type="button"
+                      style={{
+                        gridRow: rowIndex + 1,
+                        gridColumn: `${col} / span 2`,
+                      }}
+                      aria-pressed={team === t}
+                      aria-label={`${t}조`}
+                      onClick={() => {
+                        setMe(null);
+                        setTeam(t);
+                      }}
+                    >
+                      {t}
+                      <small>조</small>
+                    </TableButton>
+                  )),
+                )}
               </SeatMap>
               <div aria-live="polite">
                 {team !== null && (
@@ -411,24 +425,19 @@ const Screen = styled.div`
 `;
 
 const SeatMap = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-`;
-
-const SeatRow = styled.div`
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns:
+    repeat(${LEFT_COLS * 2}, 1fr) 4px
+    repeat(${RIGHT_COLS * 2}, 1fr);
   gap: 8px;
 `;
 
 const TableButton = styled.button`
   box-sizing: border-box;
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc((100% - 40px) / 6);
+  width: 100%;
   height: 38px;
   padding: 0;
   border-radius: 10px;
