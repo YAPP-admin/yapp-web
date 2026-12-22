@@ -403,6 +403,27 @@ export const SPONSOR_DATA = [
     width: 840,
     height: 840,
   },
+  {
+    image: '/assets/sponsors/tile_channel.webp',
+    url: 'https://channel.io/kr',
+    alt: 'sponsor Channel Talk',
+    width: 1080,
+    height: 1080,
+  },
+  {
+    image: '/assets/sponsors/tile_fastfive.webp',
+    url: 'https://www.fastfive.co.kr/',
+    alt: 'sponsor FASTFIVE',
+    width: 1080,
+    height: 1080,
+  },
+  {
+    image: '/assets/sponsors/tile_figma.webp',
+    url: 'https://www.figma.com/',
+    alt: 'sponsor Figma',
+    width: 1080,
+    height: 1080,
+  },
 ];
 
 export interface RecruitBannerInfo {
