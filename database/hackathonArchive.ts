@@ -49,8 +49,8 @@ export interface HackathonProjectWithMembers extends HackathonProject {
 export const HACKATHON_ARCHIVE_EVENT_NAME = 'YAPPKATHON 2026';
 
 /*
- * 지금은 화면 확인용 예시만 있다(제목에 '(예시)', 0조, 가짜 팀원).
- * 실제 참가작을 넣을 때 EXAMPLE_PROJECT와 EXAMPLE_AWARDS까지 함께 지운다.
+ * 지금은 화면 확인용 예시 하나만 있다(제목에 '(예시)', 0조, 가짜 팀원).
+ * 실제 참가작을 넣을 때 EXAMPLE_PROJECT를 지운다.
  */
 const EXAMPLE_PROJECT: HackathonProject = {
   slug: 'example-santa',
@@ -64,18 +64,7 @@ const EXAMPLE_PROJECT: HackathonProject = {
   url: 'https://www.yapp.co.kr',
   images: ['santa-mosol_1.webp', 'santa-mosol_2.webp', 'santa-mosol_3.webp'],
   aiReportPages: ['santa-mosol_report_1.webp'],
+  award: '대상 (예시)',
 };
 
-/** 앞 다섯 개가 본선 진출작, 그중 셋이 수상작인 모습을 보여 주기 위한 예시 */
-const EXAMPLE_AWARDS = ['대상 (예시)', '최우수상 (예시)', '우수상 (예시)'];
-
-export const HACKATHON_PROJECTS: HackathonProject[] = Array.from(
-  { length: 12 },
-  (_, index) => ({
-    ...EXAMPLE_PROJECT,
-    slug: `example-santa-${index + 1}`,
-    title: `${EXAMPLE_PROJECT.title} ${index + 1}`,
-    /* getStaticProps는 undefined를 못 넘기므로 상이 없으면 키를 뺀다 */
-    ...(EXAMPLE_AWARDS[index] && { award: EXAMPLE_AWARDS[index] }),
-  }),
-);
+export const HACKATHON_PROJECTS: HackathonProject[] = [EXAMPLE_PROJECT];
