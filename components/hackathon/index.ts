@@ -1,5 +1,6 @@
 export { default as Header } from './Header';
 export { default as TopBanner } from './TopBanner';
+export { default as Archive } from './Archive';
 export { default as Intro } from './Intro';
 export { default as Talent } from './Talent';
 export { default as Topic } from './Topic';

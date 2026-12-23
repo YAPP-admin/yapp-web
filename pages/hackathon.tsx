@@ -1,5 +1,6 @@
 import {
   ApplyButton,
+  Archive,
   Award,
   Benefits,
   BottomBanner,
@@ -15,20 +16,27 @@ import {
   Topic,
   TopBanner,
 } from 'components/hackathon';
+import { HackathonProjectWithMembers } from 'database/hackathonArchive';
 import { MotionConfig } from 'framer-motion';
 import styled from 'styled-components';
+import { getHackathonArchive } from 'utils/getHackathonArchive';
 
 /*
- * YAPP × goorm 해커톤 랜딩. 행사 뒤 2주 정도 유지하고 내린다.
+ * YAPP × goorm 해커톤 랜딩. 행사 뒤에는 프로젝트 아카이브(참가작 모음)로 계속 둔다.
  * 시안: YAPP 29기 웹사이트 / 29기 (해커톤) 페이지(node 8865:4018)
  */
-function HackathonPage() {
+interface HackathonPageProps {
+  projects: HackathonProjectWithMembers[];
+}
+
+function HackathonPage({ projects }: HackathonPageProps) {
   return (
     <MotionConfig reducedMotion="user">
       <Page>
         <Header />
         <Main>
           <TopBanner />
+          <Archive projects={projects} />
           <Intro />
           <Talent />
           <Topic />
@@ -63,5 +71,10 @@ const Main = styled.main`
     scroll-margin-top: 60px;
   }
 `;
+
+/* 아카이브 참가작에 당일 명단의 팀원 이름을 붙여 넘긴다(명단 전체가 페이지 코드에 실리지 않게) */
+export async function getStaticProps() {
+  return { props: { projects: getHackathonArchive() } };
+}
 
 export default HackathonPage;

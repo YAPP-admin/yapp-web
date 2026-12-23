@@ -1,4 +1,5 @@
 import { HACKATHON_SECTION_ID } from 'constants/hackathon';
+import { HACKATHON_PROJECTS } from 'database/hackathonArchive';
 import Image from 'next/image';
 import { Hamburger } from 'public/assets/icons';
 import { MouseEvent, useEffect, useState } from 'react';
@@ -18,7 +19,11 @@ import { hackathonFont } from '../shared';
 const ICON_PATH = '/assets/images/hackathon/top';
 const HEADER_HEIGHT = 60;
 
+/* 프로젝트 아카이브는 공개된 참가작이 있을 때만 메뉴에 넣는다 */
 const MENUS = [
+  ...(HACKATHON_PROJECTS.length > 0
+    ? [{ name: '프로젝트', id: HACKATHON_SECTION_ID.archive }]
+    : []),
   { name: '행사 안내', id: HACKATHON_SECTION_ID.intro },
   { name: '모집 안내', id: HACKATHON_SECTION_ID.recruit },
   { name: '시상 안내', id: HACKATHON_SECTION_ID.award },

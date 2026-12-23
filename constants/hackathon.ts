@@ -15,6 +15,7 @@ export type HackathonFaqTopic = 'deposit';
 
 /** 전용 헤더 메뉴가 스크롤해 가는 섹션의 id */
 export const HACKATHON_SECTION_ID = {
+  archive: 'archive', // 프로젝트 아카이브 — 헤더 "프로젝트" (참가작이 있을 때만)
   intro: 'intro', // 01_행사소개 — 헤더 "행사 안내"
   recruit: 'recruit', // 05_모집안내 — 헤더 "모집 안내"
   award: 'award', // 06_시상안내 — 헤더 "시상 안내"

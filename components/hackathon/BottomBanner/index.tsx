@@ -1,4 +1,3 @@
-import { HACKATHON_APPLY_LINK } from 'constants/hackathon';
 import Image from 'next/image';
 import styled from 'styled-components';
 import media from 'styles/media';
@@ -77,13 +76,8 @@ function BottomBanner() {
             </Description>
           </TextBlock>
         </Heading>
-        <ApplyButton
-          href={HACKATHON_APPLY_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          참가 신청하기
-        </ApplyButton>
+        {/* 행사가 끝나 참가 신청 버튼 자리에 인사말을 둔다(누를 수 없는 같은 모양) */}
+        <Farewell>다음 얍커톤에서 만나요</Farewell>
       </Content>
     </SectionBlock>
   );
@@ -257,7 +251,8 @@ const Description = styled.p`
   }
 `;
 
-const ApplyButton = styled.a`
+const Farewell = styled.p`
+  margin: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;

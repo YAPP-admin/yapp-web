@@ -1,4 +1,5 @@
-import { HACKATHON_APPLY_LINK } from 'constants/hackathon';
+import { HACKATHON_SECTION_ID } from 'constants/hackathon';
+import { HACKATHON_PROJECTS } from 'database/hackathonArchive';
 import { motion, useAnimation } from 'framer-motion';
 import {
   type PointerEvent,
@@ -13,22 +14,31 @@ import theme from 'styles/theme';
 import { hackathonFont } from '../shared';
 
 /*
- * 하단 고정 지원 버튼. 크기·간격은 수정된 시안(Variant 1: 9002:4763 · 9079:4415 · 9002:4809),
+ * 하단 고정 버튼. 행사 전에는 참가 신청, 지금은 '참가작 보러가기'(프로젝트 아카이브로 이동)다.
+ * 아카이브가 화면에 보이는 동안과 참가작이 없을 때는 숨긴다.
+ * 원래 설명: 하단 고정 지원 버튼. 크기·간격은 수정된 시안(Variant 1: 9002:4763 · 9079:4415 · 9002:4809),
  * 동작은 홈의 지원 버튼(components/home/RecuitBtn)과 같다.
  * - 마우스를 올리면 버튼 색이 반전된다(검정 바탕 흰 글자). 손가락 터치에는 적용하지 않는다.
  * - 푸터가 버튼 자리(화면 아래 100px)까지 올라오면 숨겨 푸터 글자를 가리지 않는다.
  */
-function ApplyButton(): ReactElement {
+function ApplyButton(): ReactElement | null {
   const controls = useAnimation();
   const [isHidden, setIsHidden] = useState(false);
 
   useEffect(() => {
     const footer = document.querySelector('footer');
     if (!footer) return undefined;
+    const archive = document.getElementById(HACKATHON_SECTION_ID.archive);
 
     const update = () => {
+      const archiveRect = archive?.getBoundingClientRect();
+      const archiveInView =
+        !!archiveRect &&
+        archiveRect.top < window.innerHeight &&
+        archiveRect.bottom > 0;
       setIsHidden(
-        footer.getBoundingClientRect().top < window.innerHeight - 100,
+        archiveInView ||
+          footer.getBoundingClientRect().top < window.innerHeight - 100,
       );
     };
 
@@ -61,6 +71,8 @@ function ApplyButton(): ReactElement {
     });
   }, [controls]);
 
+  if (HACKATHON_PROJECTS.length === 0) return null;
+
   return (
     <BtnContainer
       $visible={!isHidden}
@@ -76,11 +88,20 @@ function ApplyButton(): ReactElement {
         type="button"
         animate={controls}
         whileTap={{ scale: 0.97 }}
-        onClick={() =>
-          window.open(HACKATHON_APPLY_LINK, '_blank', 'noopener,noreferrer')
-        }
+        onClick={() => {
+          /* 주소에도 #archive를 붙여 그대로 복사해 공유할 수 있게 한다(기록은 쌓지 않는다) */
+          const { pathname, search } = window.location;
+          window.history.replaceState(
+            window.history.state,
+            '',
+            `${pathname}${search}#${HACKATHON_SECTION_ID.archive}`,
+          );
+          document
+            .getElementById(HACKATHON_SECTION_ID.archive)
+            ?.scrollIntoView({ behavior: 'smooth' });
+        }}
       >
-        얍커톤 지원하기
+        참가작 보러가기
       </AnimatedButton>
     </BtnContainer>
   );
