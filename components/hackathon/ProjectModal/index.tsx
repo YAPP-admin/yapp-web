@@ -1,7 +1,8 @@
 import {
   HACKATHON_ARCHIVE_EVENT_NAME,
+  formatHackathonMembers,
   HACKATHON_ARCHIVE_IMAGE_PATH,
-  HackathonProjectWithMembers as Project,
+  HackathonProject as Project,
 } from 'database/hackathonArchive';
 import Image from 'next/image';
 import { KeyboardEvent, MouseEvent, useEffect, useRef, useState } from 'react';
@@ -139,7 +140,7 @@ function ProjectModal({
               <Info>
                 <TeamLabel>{project.team}조</TeamLabel>
                 <Title id={titleId}>{project.title}</Title>
-                <Summary>{project.summary}</Summary>
+                {project.summary && <Summary>{project.summary}</Summary>}
                 {project.url && (
                   <VisitLink
                     href={project.url}
@@ -164,16 +165,10 @@ function ProjectModal({
                   </AwardText>
                 </AwardBox>
               )}
-              {project.members.length > 0 && (
-                <MembersBox>
-                  <BoxLabel>팀원</BoxLabel>
-                  <MemberList>
-                    {project.members.map((name) => (
-                      <li key={name}>{name}</li>
-                    ))}
-                  </MemberList>
-                </MembersBox>
-              )}
+              <MembersBox>
+                <BoxLabel>팀원</BoxLabel>
+                <MemberCount>{formatHackathonMembers(project)}</MemberCount>
+              </MembersBox>
             </Side>
 
             <Main>
@@ -244,10 +239,36 @@ function ProjectModal({
                 </Gallery>
               )}
 
-              <Block>
-                <BlockTitle>서비스 소개</BlockTitle>
-                <Text>{project.description}</Text>
-              </Block>
+              {project.description && (
+                <Block>
+                  <BlockTitle>서비스 소개</BlockTitle>
+                  <Text>{project.description}</Text>
+                </Block>
+              )}
+
+              {project.afterEvent && (
+                <Block>
+                  <BlockTitle>얍커톤 이후</BlockTitle>
+                  <AfterEventCard>
+                    <AfterEventTitle>
+                      {project.afterEvent.title}
+                    </AfterEventTitle>
+                    <Text>{project.afterEvent.description}</Text>
+                    {project.afterEvent.url && (
+                      <AfterEventLink
+                        href={project.afterEvent.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {project.afterEvent.title} 보러가기
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M7 17 17 7M8 7h9v9" />
+                        </svg>
+                      </AfterEventLink>
+                    )}
+                  </AfterEventCard>
+                </Block>
+              )}
 
               {project.aiReportPages && project.aiReportPages.length > 0 && (
                 <Block>
@@ -659,21 +680,11 @@ const MembersBox = styled.div`
   }
 `;
 
-const MemberList = styled.ul`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+const MemberCount = styled.p`
   margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 6px 12px;
-    border-radius: 999px;
-    background-color: ${({ theme }) => theme.palette.white};
-    color: ${({ theme }) => theme.palette.black_100};
-    ${hackathonFont(15, 600, '1.5', -0.3)};
-  }
+  word-break: keep-all;
+  color: ${({ theme }) => theme.palette.black_100};
+  ${hackathonFont(16, 600, '1.5', -0.32)};
 `;
 
 const BoxLabel = styled.p`
@@ -854,6 +865,50 @@ const Text = styled.p`
   white-space: pre-line;
   word-break: keep-all;
   overflow-wrap: anywhere;
+`;
+
+/* 행사 뒤 후속 서비스. 당일 결과물과 구분되게 회색 칸에 따로 둔다 */
+const AfterEventCard = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: ${({ theme }) => theme.palette.grey_100};
+`;
+
+const AfterEventTitle = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.palette.black_100};
+  ${hackathonFont(17, 700, '1.5', -0.34)};
+`;
+
+const AfterEventLink = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  color: ${({ theme }) => theme.palette.hackathon_point_blue};
+  ${hackathonFont(15, 600, '1.5', -0.3)};
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.palette.hackathon_point_blue};
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 `;
 
 /* 보고서 쪽 이미지를 위아래로 잇는다 */

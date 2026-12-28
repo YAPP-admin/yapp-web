@@ -1,7 +1,7 @@
 import { HACKATHON_SECTION_ID } from 'constants/hackathon';
 import {
   HACKATHON_ARCHIVE_IMAGE_PATH,
-  HackathonProjectWithMembers as Project,
+  HackathonProject as Project,
 } from 'database/hackathonArchive';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -21,14 +21,14 @@ import {
  *   그 주소로 들어오면 바로 열리고, 뒤로 가기로 닫힌다.
  * - 모달 양옆(모바일은 아래) 버튼으로 이전·다음 참가작으로 넘어간다. 넘어가도 기록은 쌓지 않아서
  *   뒤로 가기 한 번이면 목록으로 돌아온다.
- * - 한 줄에 데스크톱 5개, 태블릿 3개, 모바일 2개.
- * - 처음에는 INITIAL_COUNT개(본선 진출작)만 보이고 '전체보기'로 그 자리에서 나머지를 펼친다.
+ * - 한 줄에 데스크톱 4개, 태블릿 3개, 모바일 2개.
+ * - 처음에는 INITIAL_COUNT개만 보이고 '전체보기'로 그 자리에서 나머지를 펼친다.
  *   보이는 순서는 데이터 순서를 따르므로 본선 진출작을 배열 앞에 둔다.
  * - 참가작이 없으면 섹션을 그리지 않는다.
  */
 
-/** 처음 보이는 개수(본선 5팀, 데스크톱 한 줄) */
-const INITIAL_COUNT = 5;
+/** 처음 보이는 개수(데스크톱 두 줄) */
+const INITIAL_COUNT = 8;
 const HASH_PREFIX = '#project-';
 
 const findProject = (projects: Project[], hash: string) =>
@@ -37,7 +37,7 @@ const findProject = (projects: Project[], hash: string) =>
     : undefined;
 
 interface ArchiveProps {
-  /** 팀원 이름을 붙인 참가작(pages/hackathon.tsx의 getStaticProps) */
+  /** 참가작(database/hackathonArchive.ts) */
   projects: Project[];
 }
 
@@ -111,15 +111,10 @@ function Archive({ projects }: ArchiveProps) {
     <SectionBlock id={HACKATHON_SECTION_ID.archive}>
       <SectionInner>
         <Content>
-          <Head>
-            <SectionTitle
-              title="프로젝트 아카이브"
-              description="얍커톤에서 하루 만에 완성한 서비스를 만나 보세요."
-            />
-            <Count>
-              전체 <b>{projects.length}</b>
-            </Count>
-          </Head>
+          <SectionTitle
+            title="프로젝트 아카이브"
+            description="얍커톤에서 하루 만에 완성한 서비스를 만나 보세요."
+          />
           <CardList>
             {visible.map((project) => (
               <li key={project.slug}>
@@ -130,14 +125,19 @@ function Archive({ projects }: ArchiveProps) {
                   onClick={() => open(project)}
                 >
                   <Thumb>
-                    {project.images[0] && (
+                    {project.images[0] ? (
                       <Image
                         src={`${HACKATHON_ARCHIVE_IMAGE_PATH}/${project.images[0]}`}
                         alt=""
                         fill
                         quality={90}
-                        sizes="(max-width: 833px) calc((100vw - 52px) / 2), (max-width: 1200px) calc((100vw - 192px) / 3), 196px"
+                        sizes="(max-width: 833px) calc((100vw - 52px) / 2), (max-width: 1200px) calc((100vw - 192px) / 3), 260px"
                       />
+                    ) : (
+                      /* 썸네일을 받지 못한 조: 서비스 이름을 적은 기본 썸네일 */
+                      <ThumbPlaceholder aria-hidden="true">
+                        {project.title}
+                      </ThumbPlaceholder>
                     )}
                   </Thumb>
                   <CardBody>
@@ -196,38 +196,9 @@ const Content = styled.div`
   }
 `;
 
-const Head = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-
-  ${media.mobile} {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-`;
-
-const Count = styled.p`
-  flex-shrink: 0;
-  margin: 0;
-  color: ${({ theme }) => theme.palette.grey_700};
-  ${hackathonFont(18, 500, '1.5')};
-
-  b {
-    font-weight: 700;
-    color: ${({ theme }) => theme.palette.black_100};
-  }
-
-  ${media.mobile} {
-    ${hackathonFont(15, 500, '1.5')};
-  }
-`;
-
 const CardList = styled.ul`
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px 16px;
   margin: 0;
   padding: 0;
@@ -281,6 +252,28 @@ const Thumb = styled.div`
 
   img {
     object-fit: cover;
+  }
+`;
+
+const ThumbPlaceholder = styled.span`
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  background: linear-gradient(
+    180deg,
+    ${({ theme }) => theme.palette.hackathon_banner_sky_top} 0%,
+    ${({ theme }) => theme.palette.hackathon_banner_sky_bottom} 100%
+  );
+  color: ${({ theme }) => theme.palette.hackathon_top_subtitle};
+  ${hackathonFont(20, 700, '1.3', -0.4)};
+  text-align: center;
+  word-break: keep-all;
+
+  ${media.mobile} {
+    ${hackathonFont(16, 700, '1.3', -0.32)};
   }
 `;
 
