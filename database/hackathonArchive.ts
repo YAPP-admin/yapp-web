@@ -79,11 +79,12 @@ export const formatHackathonMembers = ({
 export const HACKATHON_ARCHIVE_EVENT_NAME = 'YAPPKATHON 2026';
 
 /*
- * 2026-12-28 21:51 기준 동의 집계(마감 뒤 동의 포함)로 공개 기준을 넘은 9개 조.
+ * 2026-12-28 21:51 기준 동의 집계(마감 뒤 동의 포함)로 공개 기준을 넘은 9개 조에,
+ * 2027-01-02까지 받은 추가 동의로 기준을 넘은 9조를 더한 10개 조.
  * - 화면 순서는 아래 HACKATHON_PROJECTS가 정한다: 수상작(수상 순위순) → 나머지(조 번호순).
  * - 수상(운영진 확인): 대상 3조, 최우수상 13조, 우수상 2조.
- * - 1·7·8·11·13조는 아카이브 자료를 내지 않아 행사 당일 서비스명·URL·AI 활용 보고서만 넣은 최소 카드다.
- *   1·7·8·11조 썸네일은 운영진이 서비스 첫 화면을 캡처해 넣었다(2026-12-28). 13조는 서비스가 열리지 않아 기본 썸네일.
+ * - 1·7·8·9·11·13조는 아카이브 자료를 내지 않아 행사 당일 서비스명·URL·AI 활용 보고서만 넣은 최소 카드다.
+ *   1·7·8·11조 썸네일은 운영진이 서비스 첫 화면을 캡처해 넣었다(2026-12-28). 9·13조는 서비스가 종료돼 기본 썸네일.
  *   요약·소개를 받으면 그 조만 채운다.
  * - 글은 참가자가 제출한 그대로 두되, 요약의 줄바꿈만 한 줄로 이었다.
  */
@@ -121,7 +122,7 @@ const PROJECTS: HackathonProject[] = [
     award: '대상',
     awardRank: 1,
     memberCount: 4,
-    memberNames: ['김성현', '유소희', '정수현'],
+    memberNames: ['김성현', '사민경', '유소희', '정수현'],
     title: 'X-MAS',
     summary:
       '기념일만 되면 보내고 싶은 “잘 지내…?”, 이제 X-MAS 마을에 편지로 남기세요. 둘만의 기억이 일치하고 서로 동의할 때만 익명 대화가 열려요.',
@@ -163,7 +164,7 @@ const PROJECTS: HackathonProject[] = [
     slug: 'solo-santa',
     team: 15,
     memberCount: 4,
-    memberNames: ['나선아', '이승민'],
+    memberNames: ['김민서', '나선아', '이승민'],
     title: '솔로 산타 긴급 채용',
     summary:
       '솔로라서 합격!🎅 크리스마스를 혼자 보내는 솔로를 산타로 채용합니다. 면접과 미니게임, 산타에게 위로 편지를 받고, 여러분도 누군가의 산타가 되어 따뜻한 편지를 전해보세요 💌',
@@ -224,6 +225,16 @@ const PROJECTS: HackathonProject[] = [
     url: 'https://yapp8.suitestudy.com/',
     images: ['sullo-jiok_1.webp'],
     aiReportPages: ['sullo-jiok_report_1.webp'],
+  },
+  {
+    slug: 'solomas',
+    team: 9,
+    finalist: true,
+    memberCount: 4,
+    memberNames: ['맹소현', '임성주'],
+    title: '솔로마스',
+    // 서비스가 종료돼 URL이 없고, 아카이브 자료·보고서도 아직 받지 않았다
+    images: [],
   },
   {
     slug: 'ansan-jalbu',
